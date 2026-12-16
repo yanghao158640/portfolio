@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./creative.css";
 import "./portfolio-refinements.css";
 import "./showcase.css";
+import "./cinematic.css";
 import { profile } from "@/data";
 import { ThemeProvider } from "./provider";
 
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     images: [
       {
-        url: "/og-portfolio-202611.png",
+        url: "/og-island.jpg",
         width: 1200,
         height: 630,
-        alt: "杨豫豪 · 让想象不止于想象 · AI 影像、创意工具与环境工程作品集",
+        alt: "杨豫豪作品集 · 海妖囚岛宽银幕封面",
       },
     ],
   },
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-portfolio-202611.png"],
+    images: ["/og-island.jpg"],
   },
 };
 

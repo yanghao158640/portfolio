@@ -5,8 +5,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
-import { ArrowUpRight, ArrowDown, Play, Pause, X, Download, Menu, ChevronLeft, ChevronRight, Github, ExternalLink, Share2, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Play, Pause, X, Download, Menu, ChevronLeft, ChevronRight, Github, ExternalLink, Share2, Maximize2 } from "lucide-react";
 import { certifications, experiences, practices, profile, projects, skills, type Project } from "@/data";
+import WorkCover from "./WorkCover";
 import { campaigns, CampaignGrid, CampaignViewer } from "./Campaigns";
 import { clips, filmSeries, makingOf } from "@/data/films";
 
@@ -31,9 +32,7 @@ export default function CreativePortfolio() {
   const [copied, setCopied] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  const heroVideo = useRef<HTMLVideoElement>(null);
   const lenis = useRef<Lenis | null>(null);
-  const heroArtwork = useRef<HTMLDivElement>(null);
   const visibleProjects = projects.filter(p => filter === "全部" || p.category === filter);
   const currentFilm = panel?.kind === "film" ? clips[panel.index] : null;
   const isPanelOpen = panel !== null;
@@ -51,17 +50,7 @@ export default function CreativePortfolio() {
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); smooth.destroy(); lenis.current = null; };
   }, [reduced]);
-  useEffect(() => {
-    const video = heroVideo.current;
-    if (!video || reduced || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) { video?.pause(); return; }
-    let inView = true;
-    const update = () => { if (inView && !document.hidden) video.play().catch(() => {}); else video.pause(); };
-    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); });
-    observer.observe(video);
-    document.addEventListener("visibilitychange", update);
-    update();
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); video.pause(); };
-  }, [reduced]);
+
   useEffect(() => {
     if (!isPanelOpen) return;
     const element = dialog.current;
@@ -97,33 +86,23 @@ export default function CreativePortfolio() {
   return <div className="portfolio">
     <a className="skip-link" href="#main">跳到主要内容</a>
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="杨豫豪，回到首页"><Spark /><span>杨豫豪<small>YANG YUHAO</small></span></a>
+      <a className="brand" href="#home" aria-label="杨豫豪，回到首页"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 5l18 23v10M12 5l12 15L36 5M40 12L27 29v9" /></svg><span>杨豫豪<small>YANG YUHAO</small></span></a>
       <nav id="main-navigation" aria-label="主导航" className={menuOpen ? "main-nav is-open" : "main-nav"}>{links.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<span>↗</span></a>)}</nav>
-      <a className="nav-contact" href="#contact">聊聊想法 <ArrowUpRight size={17} /></a>
+      <a className="nav-contact" href="#contact">联系我 <ArrowUpRight size={17} /></a>
       <button className="menu-toggle" aria-label={menuOpen ? "关闭导航" : "打开导航"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
     </header>
     <main id="main">
-      <section className="hero section-shell" id="home" aria-labelledby="hero-title">
-        <div className="hero-topline"><span><i /> 持续探索，持续创造</span><span>PERSONAL PORTFOLIO — 2026</span></div>
-        <div className="hero-layout"><div className="hero-copy">
-          <p className="eyebrow">环境工程 × AI × 影像创作</p>
-          <h1 id="hero-title"><span>让想象</span><span className="hero-last">不止于<span className="outlined">想象</span><em>。</em></span></h1>
-          <p className="hero-description">你好，我是<strong>杨豫豪</strong>。<br />我学环境工程，也用 AI 拍短剧、做海报，<br />还把专业课里的难题做成能上手的工具。</p>
-          <div className="hero-actions"><a className="button button-dark" href="#films"><Play size={16} fill="currentColor" /> 观看短剧片段 <ArrowUpRight size={19} /></a><a className="text-link" href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download>下载简历 <Download size={16} /></a></div>
-        </div><div className="hero-art" ref={heroArtwork} onPointerMove={e => {
-          if (reduced || e.pointerType !== "mouse") return;
-          const rect = e.currentTarget.getBoundingClientRect();
-          e.currentTarget.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width - .5) * 13}deg`);
-          e.currentTarget.style.setProperty("--my", `${-((e.clientY - rect.top) / rect.height - .5) * 9}deg`);
-        }} onPointerLeave={() => { heroArtwork.current?.style.setProperty("--mx", "0deg"); heroArtwork.current?.style.setProperty("--my", "0deg"); }}>
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="art-cross cross-top">+</div><div className="art-cross cross-bottom">+</div><div className="art-annotation">IDEA → FRAME → REALITY</div>
-          <button className="film-layer layer-back" onClick={() => setPanel({ kind: "film", index: 1 })} aria-label={`播放片段 · ${clips[1].title}`}><img src={clips[1].poster} alt={clips[1].alt} /><span>SCENE / 02</span></button>
-          <button className="film-layer layer-front" onClick={() => setPanel({ kind: "film", index: 0 })} aria-label={`播放片段 · ${clips[0].title}`}><video ref={heroVideo} src={reduced ? undefined : "/films/hero-loop.mp4"} poster="/films/island.jpg" muted loop playsInline preload="none" aria-hidden="true" /><span className="viewfinder top-left" /><span className="viewfinder bottom-right" /><span className="live-label"><i /> AI SHORT FILM</span><span className="art-title">海妖囚岛<small>THE SIREN ISLAND</small></span><span className="round-play"><Play fill="currentColor" size={20} /></span></button>
-          <div className="art-sticker"><Spark /><span>MAKE<br />IT REAL.</span></div><span className="art-footnote">故事，正在发生。</span>
-        </div></div>
-        <div className="hero-bottom"><span>河南城建学院 · 环境工程 · 2026 级</span><a href="#films">向下，发现更多 <ArrowDown size={15} /></a><button className="motion-toggle" onClick={toggleMotion} aria-pressed={motionOff} disabled={!!osReduced}>{reduced ? <Play size={13} /> : <Pause size={13} />}{osReduced ? "已跟随系统减少动效" : motionOff ? "开启动效" : "暂停动效"}</button></div>
-      </section>
-      <div className="ticker" aria-hidden="true"><div className="ticker-track">{[0, 1].map(i => <span key={i}>IMAGINE <Spark /> CREATE <Spark /> EXPERIMENT <Spark /> REPEAT <Spark /> </span>)}</div></div>
+      <WorkCover onOpen={index => {
+        if (index === 0) setPanel({ kind: "film", index: 0 });
+        else if (index === 1) setPanel({ kind: "campaign", index: 0 });
+        else setPanel({ kind: "project", project: projects[0] });
+      }} />
+      <div className="author-line"><div className="section-shell">
+        <p><strong>杨豫豪</strong><span>河南城建学院 · 环境工程</span><span>影像创作 / 视觉设计 / 交互开发</span></p>
+        <div><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download>下载简历 <Download size={15} /></a>
+          <button className="motion-toggle" onClick={toggleMotion} aria-pressed={motionOff} disabled={!!osReduced}>{reduced ? <Play size={14} /> : <Pause size={14} />}{osReduced ? "减少动效" : motionOff ? "开启动效" : "暂停动效"}</button>
+        </div>
+      </div></div>
       <section className="cinema" id="films" aria-labelledby="films-title"><div className="cinema-ambient" /><div className="section-shell cinema-content">
         <SectionLabel number="01">SHORT FILM / 短剧片段</SectionLabel>
         <motion.div className="cinema-heading" {...reveal}><div><p className="lime-text">海妖囚岛 · AI 短剧系列</p><h2 id="films-title">每次救女儿，<br /><span>我都会失去记忆。</span></h2></div><div className="cinema-intro"><p>{filmSeries.description}</p><div className="film-meta"><span>精选 {clips.length} 段</span><span>共 40 秒</span><span>竖屏短剧</span></div><button className="button button-lime" onClick={() => setPanel({ kind: "film", index: 0 })}><Play size={15} fill="currentColor" /> 播放首个片段 <ArrowUpRight size={18} /></button></div></motion.div>
@@ -142,7 +121,7 @@ export default function CreativePortfolio() {
             </motion.button>
           ))}
         </div>
-        <section className="film-making" aria-labelledby="making-title">
+        <section id="making" className="film-making" aria-labelledby="making-title">
           <div className="making-copy"><span className="eyebrow lime-text">BEHIND THE FRAMES / 创作说明</span><h3 id="making-title">从角色到分镜</h3>
             <div className="making-meta"><span>{filmSeries.role}</span><span>{filmSeries.completed} 完成</span></div>
             <p>{filmSeries.contribution}</p>
@@ -156,14 +135,14 @@ export default function CreativePortfolio() {
         <div className="section-shell">
           <SectionLabel number="02">CAMPAIGN DESIGN / 商业海报</SectionLabel>
           <div className="section-heading">
-            <h2 id="campaign-title">商业概念海报<span>.</span></h2>
+            <h2 id="campaign-title">商业概念海报</h2>
             <p>饮品、香氛与运动装备的三组视觉练习。</p>
           </div>
           <CampaignGrid onSelect={index => setPanel({ kind: "campaign", index })} />
         </div>
       </section>
       <section className="projects-section section-shell" id="projects" aria-labelledby="projects-title"><SectionLabel number="03">INTERACTIVE PROJECTS / 交互项目</SectionLabel>
-        <motion.div className="section-heading" {...reveal}><h2 id="projects-title">可以上手的<span className="serif-word">项目。</span></h2><p>用环境工程的视角观察问题，<br />用 AI 与代码把答案做出来。<br /><span className="muted">{projects.length} 个可以打开、体验的项目。</span></p></motion.div>
+        <motion.div className="section-heading" {...reveal}><h2 id="projects-title">交互项目</h2><p>用环境工程的视角观察问题，<br />用 AI 与代码把答案做出来。<br /><span className="muted">{projects.length} 个可以打开、体验的项目。</span></p></motion.div>
         <div className="project-filters" role="group" aria-label="按作品类型筛选">{["全部", "环境工程", "AI应用", "互动游戏", "课程学习"].map(category => <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}{category === "全部" && <sup>05</sup>}</button>)}</div><p className="sr-only" aria-live="polite">显示 {visibleProjects.length} 个{filter === "全部" ? "" : filter}作品</p>
         <div className="project-grid">{visibleProjects.map((project, index) => <motion.article key={project.id} className={`project-item ${filter === "全部" && index > 1 ? "project-small" : ""}`} {...reveal}><button className={`project-visual project-visual-${project.id}`} onClick={() => setPanel({ kind: "project", project })} aria-label={`了解${project.title}`}><span className="project-index">PROJECT / {String(project.id).padStart(2, "0")}</span><img src={project.img} alt={project.title + "实际界面"} width={1280} height={720} loading="lazy" /><span className="project-open"><ArrowUpRight size={24} /></span></button><div className="project-info"><span className="project-category">{project.category} / {project.tags.join(" · ")}</span><h3><button onClick={() => setPanel({ kind: "project", project })}>{project.title}</button></h3>{project.caseStudy ? <><div className="case-meta"><span>{project.caseStudy.role}</span><time dateTime="2026-10">{project.caseStudy.completed}</time></div><dl className="case-summary"><div><dt>问题</dt><dd>{project.caseStudy.problem}</dd></div><div><dt>我的做法</dt><dd>{project.caseStudy.approach}</dd></div><div><dt>成果</dt><dd>{project.caseStudy.result}</dd></div></dl><ul className="case-highlights">{project.caseStudy.highlights.map(item => <li key={item}>{item}</li>)}</ul></> : <p>{project.des}</p>}<div className="project-card-actions">{project.caseStudy && <button className="case-detail-link" onClick={() => setPanel({ kind: "project", project })}>查看案例 <ArrowUpRight size={16} /></button>}<a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowUpRight size={16} /></a></div></div></motion.article>)}</div>
         <div className="practice-block" id="approach"><div><span className="eyebrow">SMALL EXPERIMENTS</span><h3>小想法，也认真做。</h3></div><div>{practices.map(item => <details className="practice-row" key={item.id}><summary><span>0{item.id}</span><strong>{item.title}</strong><span className="practice-tags">{item.tags.join(" / ")}</span><span className="plus">+</span></summary><p>{item.des}</p></details>)}</div></div>
@@ -173,8 +152,8 @@ export default function CreativePortfolio() {
         <div className="journey" id="experience"><div className="journey-title"><h3>一直在路上。</h3><span>LEARNING, MAKING, GROWING.</span></div><div className="journey-grid">{experiences.map(item => <div className="journey-item" key={item.id}><span>{item.period}</span><h4>{item.title}</h4><small>{item.role}</small><p>{item.desc}</p></div>)}</div></div>
         <div className="skills-panel" id="skills"><div><h3>我的工具箱</h3><p>持续练习，不设终点。<br /><small>分值为当前能力自评。</small></p></div><div className="skill-list">{skills.map(skill => <div className="skill" key={skill.name}><div><span>{skill.name}</span><span>{skill.level}<small> / 100</small></span></div><div className="skill-track"><span style={{ width: `${skill.level}%` }} /></div></div>)}</div></div>
       </div></section>
-      <section className="cert-section section-shell" id="certs" aria-labelledby="cert-title"><SectionLabel number="05">CREDENTIALS / 学习的印记</SectionLabel><div className="section-heading"><h2 id="cert-title">热爱，有迹可循。</h2><p>8 项 AI 领域专业认证。<br />点击查看证书原件。</p></div><div className="cert-grid">{certifications.map((cert, index) => <button className="cert-item" key={cert.id} onClick={() => setPanel({ kind: "cert", index })}><span className="cert-order">{String(index + 1).padStart(2, "0")}</span><img src={cert.img} alt={cert.title + "证书缩略图"} loading="lazy" /><span className="cert-text"><b>{cert.title}</b><small>{cert.issuer}</small><em>{cert.date}</em></span><ArrowUpRight className="cert-arrow" size={22} /></button>)}</div></section>
-      <footer className="contact-section" id="contact"><div className="section-shell"><SectionLabel number="06">LET’S TALK / 下一次创造</SectionLabel><div className="contact-heading"><h2>你的想法，<br />值得<span>被实现。</span></h2><a className="contact-orb" href={`mailto:${profile.email}`} aria-label="给杨豫豪发送邮件"><ArrowUpRight /></a></div><div className="contact-details"><div className="contact-invitation"><h3>下一次，一起做点有意思的。</h3><p>欢迎交流 AI 影像、海报设计与交互开发，<br />也期待相关项目合作与实习交流。</p><div className="contact-topics"><span>AI 影像</span><span>海报设计</span><span>交互开发</span><span>项目 / 实习交流</span></div><a className="contact-mail-button" href={`mailto:${profile.email}?subject=${encodeURIComponent("来自作品集的交流")}`}>发邮件聊聊 <ArrowUpRight size={18} /></a></div><div><a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={24} /></a><button className="copy-email" onClick={copyEmail} aria-live="polite">{copied ? "邮箱已复制 ✓" : "复制邮箱"}</button><a className="phone-link" href={`tel:${profile.phone}`}>{profile.phone}</a></div></div><div className="share-row"><div><Share2 size={18} /><span>把这个作品集分享给朋友</span></div><button onClick={sharePortfolio}>分享网站 <ArrowUpRight size={16} /></button><span className="share-status" role="status">{shareStatus}</span></div><div className="footer-bottom"><span>© 2026 杨豫豪 · 保持好奇，持续创造。</span><div><a href="https://github.com/yanghao158640" target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub ↗</a><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download><Download size={15} /> 简历 PDF</a><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-portfolio.pdf" download="杨豫豪_作品集.pdf"><Download size={15} /> 作品集 PDF</a><a href="#home">回到顶部 ↑</a></div></div></div></footer>
+      <section className="cert-section section-shell" id="certs" aria-labelledby="cert-title"><SectionLabel number="05">CREDENTIALS / 学习的印记</SectionLabel><div className="section-heading"><h2 id="cert-title">学习与认证</h2><p>8 项 AI 领域专业认证。<br />点击查看证书原件。</p></div><div className="cert-grid">{certifications.map((cert, index) => <button className="cert-item" key={cert.id} onClick={() => setPanel({ kind: "cert", index })}><span className="cert-order">{String(index + 1).padStart(2, "0")}</span><img src={cert.img} alt={cert.title + "证书缩略图"} loading="lazy" /><span className="cert-text"><b>{cert.title}</b><small>{cert.issuer}</small><em>{cert.date}</em></span><ArrowUpRight className="cert-arrow" size={22} /></button>)}</div></section>
+      <footer className="contact-section" id="contact"><div className="section-shell"><SectionLabel number="06">LET’S TALK / 下一次创造</SectionLabel><div className="contact-heading"><h2>一起创作<span>。</span></h2><a className="contact-orb" href={`mailto:${profile.email}`} aria-label="给杨豫豪发送邮件"><ArrowUpRight /></a></div><div className="contact-details"><div className="contact-invitation"><h3>下一次，一起做点有意思的。</h3><p>欢迎交流 AI 影像、海报设计与交互开发，<br />也期待相关项目合作与实习交流。</p><div className="contact-topics"><span>AI 影像</span><span>海报设计</span><span>交互开发</span><span>项目 / 实习交流</span></div><a className="contact-mail-button" href={`mailto:${profile.email}?subject=${encodeURIComponent("来自作品集的交流")}`}>发邮件聊聊 <ArrowUpRight size={18} /></a></div><div><a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={24} /></a><button className="copy-email" onClick={copyEmail} aria-live="polite">{copied ? "邮箱已复制 ✓" : "复制邮箱"}</button><a className="phone-link" href={`tel:${profile.phone}`}>{profile.phone}</a></div></div><div className="share-row"><div><Share2 size={18} /><span>把这个作品集分享给朋友</span></div><button onClick={sharePortfolio}>分享网站 <ArrowUpRight size={16} /></button><span className="share-status" role="status">{shareStatus}</span></div><div className="footer-bottom"><span>© 2026 杨豫豪 · 保持好奇，持续创造。</span><div><a href="https://github.com/yanghao158640" target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub ↗</a><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download><Download size={15} /> 简历 PDF</a><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-portfolio.pdf" download="杨豫豪_作品集.pdf"><Download size={15} /> 作品集 PDF</a><a href="#home">回到顶部 ↑</a></div></div></div></footer>
     </main>
     {panel && <dialog ref={dialog} className={`viewer-dialog ${panel.kind}-dialog`} aria-labelledby="viewer-title" data-lenis-prevent onCancel={() => setPanel(null)} onClick={e => { if (e.target === e.currentTarget) setPanel(null); }} onKeyDown={e => {
       if (panel.kind === "campaign" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {

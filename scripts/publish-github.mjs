@@ -31,10 +31,9 @@ function walk(folder, prefix='') {
   return readdirSync(folder,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(folder,e.name),prefix+e.name+'/'):[prefix+e.name]);
 }
 const sourceFiles=[
-  'app/layout.tsx','app/resume/page.tsx','app/showcase.css','components/CreativePortfolio.tsx',
-  'components/Campaigns.tsx','data/films.ts','scripts/publish-github.mjs','scripts/check-portfolio.mjs',
-  ...['01','02','03'].flatMap(id=>['jpg','mp4'].map(ext=>`public/films/scene-${id}.${ext}`)),
-  ...['orange','botanical','shoe'].map(name=>`public/campaigns/${name}.webp`),
+  'app/layout.tsx','app/icon.svg','app/cinematic.css','components/CreativePortfolio.tsx',
+  'components/WorkCover.tsx','public/films/island-cover.webp','public/og-island.jpg',
+  'scripts/publish-github.mjs','scripts/check-portfolio.mjs',
 ];
 const files=target==='source'?sourceFiles:walk(baseDir).filter(path=>!/^films\/(episode-\d+\.mp4|poster-\d+\.jpg|metadata\.json)$/.test(path));
 const changes=[];
@@ -56,7 +55,7 @@ if(action==='publish' && changes.length) {
     console.log('Uploaded',file.path);
   }
   const nextTree=api('git/trees',{base_tree:base,tree:entries});
-  const commit=api('git/commits',{message:'Show three short film excerpts and a dedicated commercial concept poster gallery',tree:nextTree.sha,parents:[head]});
+  const commit=api('git/commits',{message:'Introduce a cinematic portfolio with an interactive three-work cover and new typography',tree:nextTree.sha,parents:[head]});
   if(api('git/ref/heads/main').object.sha!==head)throw Error('Remote advanced; refusing to overwrite');
   api('git/refs/heads/main',{sha:commit.sha,force:false},'PATCH');
   const result={repo,commit:commit.sha,url:`https://github.com/${repo}/commit/${commit.sha}`};
