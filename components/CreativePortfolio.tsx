@@ -157,7 +157,7 @@ export default function CreativePortfolio() {
           <SectionLabel number="02">CAMPAIGN DESIGN / 商业海报</SectionLabel>
           <div className="section-heading">
             <h2 id="campaign-title">商业概念海报<span>.</span></h2>
-            <p>饮品、香氛与运动装备的三组视觉练习。<br />自主命题 · AI 生成 · 非品牌委托</p>
+            <p>饮品、香氛与运动装备的三组视觉练习。</p>
           </div>
           <CampaignGrid onSelect={index => setPanel({ kind: "campaign", index })} />
         </div>
