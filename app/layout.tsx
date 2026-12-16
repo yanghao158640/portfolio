@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import "./creative.css";
 import "./portfolio-refinements.css";
+import "./showcase.css";
 import { profile } from "@/data";
 import { ThemeProvider } from "./provider";
 
@@ -11,8 +12,8 @@ import { ThemeProvider } from "./provider";
  * 以后换域名（比如挂了自定义域名），只改这一处。
  */
 const SITE_URL = "https://yanghao158640.github.io";
-const SITE_TITLE = `${profile.name} | AI 影像 × 创意工具 × 环境工程`;
-const SITE_DESCRIPTION = "杨豫豪的个人作品集：独立创作《海妖囚岛》五集 AI 短剧，开发污水处理工艺模拟器与「先学一点」学习工具。查看成品、创作过程与项目案例。";
+const SITE_TITLE = `${profile.name} | AI 短剧 · 商业海报 · 交互项目`;
+const SITE_DESCRIPTION = "杨豫豪的个人作品集。观看《海妖囚岛》精选片段与创作分镜，浏览饮品、香氛和运动品牌概念海报，体验污水处理工艺模拟器与「先学一点」。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -10,7 +10,7 @@ import {
 } from "@/data";
 
 import "./resume.css";
-import { filmSeries, episodes } from "@/data/films";
+import { filmSeries } from "@/data/films";
 
 /**
  * 简历打印页
@@ -103,7 +103,7 @@ const ResumePage = () => {
                 代表作品<small>{resumeProjects.length + 1} 项重点项目</small>
               </h2>
               <ul className="rs-list">
-                <li><div className="rs-item-head"><b>{filmSeries.world} · {filmSeries.title}</b><a href={filmSeries.link}>在线观看</a></div><p className="rs-desc">{filmSeries.format}，共 {episodes.length} 集。以记忆与牵挂为主题的竖屏影像作品。</p></li>
+                <li><div className="rs-item-head"><b>{filmSeries.world} · {filmSeries.title}</b><a href={filmSeries.link}>观看片段</a></div><p className="rs-desc">{filmSeries.format}，共 {filmSeries.episodeCount} 集。以记忆与牵挂为主题的竖屏影像作品。</p></li>
                 {resumeProjects.map((project) => (
                   <li key={project.id}>
                     <div className="rs-item-head">

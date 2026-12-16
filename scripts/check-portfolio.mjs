@@ -14,4 +14,19 @@ for(const name of ['out/index.html','out/resume.html']){
  }
 }
 assert.ok(existsSync('out/.nojekyll'));assert.ok(existsSync('out/resume/yangyuhao-resume.pdf'));
+const home=readFileSync('out/index.html','utf8');
+for(const id of ['films','posters','projects']){
+ assert.ok(home.includes(`id="${id}"`) && home.includes(`href="#${id}"`),id);
+}
+for(const id of ['01','02','03']){
+ assert.ok(home.includes(`/films/scene-${id}.jpg`));
+ const bytes=readFileSync(`out/films/scene-${id}.mp4`);
+ assert.ok(bytes.indexOf('moov')>0 && bytes.indexOf('moov')<bytes.indexOf('mdat'));
+}
+for(const name of ['orange','botanical','shoe'])assert.ok(home.includes(`/campaigns/${name}.webp`));
+for(const script of home.matchAll(/<script[^>]+src="(\/_next\/static\/[^"]+)"/g)){
+ assert.doesNotMatch(readFileSync('out'+script[1],'utf8'),/\/films\/episode-/);
+}
+assert.doesNotMatch(home,/\/films\/episode-|快捷选集|从第一集开始/);
+console.log('Verified sections, three fast-start excerpts, three campaign images, and no full episode links.');
 console.log('Portfolio checks passed: correct featured categories, unique projects, automatic counts, real screenshots, both project links in web/print resume, local static assets and PDF.');

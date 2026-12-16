@@ -1,0 +1,86 @@
+/* The cinema and print gallery use the same three columns, with different crops. */
+.scene-grid, .campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+}
+.scene-grid .episode-image { aspect-ratio: 4/5; }
+.scene-grid .episode-image img { object-position: 50% 39%; filter: none; }
+.scene-grid .episode-image::after { background: linear-gradient(transparent 62%, #080b0eb8); }
+.scene-grid .episode-play {
+  left: 18px; bottom: 18px; top: auto; width: 46px; height: 46px;
+  opacity: 1; transform: none; background: #13171480;
+}
+.scene-grid .episode:is(:hover,:focus-visible) .episode-play {
+  color: var(--dark); background: var(--lime); border-color: var(--lime);
+}
+.scene-grid .episode-runtime { bottom: 30px; right: 20px; font-size: 15px; color: white; }
+.scene-grid .episode-caption b { font-weight: 500; font-size: 20px; }
+.scene-grid .episode-caption { text-align: left; }
+.campaign-section { background: #e6e5da; border-bottom: 1px solid #cccdbf; padding: 94px 0; }
+.campaign-section .section-label > span, .projects-section .section-label > span { color: #5c644f; }
+.campaign-section .section-heading h2 span { color: #f14f18; }
+.campaign-section .section-heading > p { color: #48503f; }
+.campaign-print { display: block; width: 100%; text-align: left; }
+.campaign-image { display: block; position: relative; background: #d6d6cd; }
+.campaign-image img { display: block; width: 100%; height: auto; aspect-ratio: 2/3; }
+.campaign-expand {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--paper); color: #152012; position: absolute; right: 14px; top: 14px;
+  box-shadow: 0 2px 12px #2222; opacity: 0;
+}
+.campaign-print:is(:hover,:focus-visible) .campaign-expand { opacity: 1; }
+.campaign-label, .campaign-label > span { display: flex; align-items: center; gap: 12px; }
+.campaign-label { justify-content: space-between; margin-top: 18px; }
+.campaign-label b { font-size: clamp(17px, 1.6vw, 24px); letter-spacing: -.04em; }
+.campaign-label span span { font-size: 14px; color: #505747; }
+.campaign-label .ink-samples { gap: 4px; }
+.ink-samples i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #0001; }
+.campaign-dialog { width: min(980px, 92vw); }
+.campaign-view { display: grid; grid-template-columns: 55% 45%; align-items: center; }
+.campaign-view img { display: block; width: 100%; height: min(88dvh, 810px); object-fit: contain; background: #11150f; }
+.campaign-copy { padding: 52px clamp(24px, 3.6vw, 52px); }
+.campaign-copy h2 { font-weight: 700; margin: 14px 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.05em; }
+.campaign-copy p { color: #d3dbc9; font-size: 16px; line-height: 1.9; margin: 18px 0; }
+.campaign-copy a { color: var(--paper); }
+.campaign-controls { display: flex; align-items: center; gap: 24px; margin-top: 42px; font: 14px monospace; }
+.campaign-controls button { width: 46px; height: 46px; border: 1px solid #899181; display: grid; place-items: center; border-radius: 50%; }
+.campaign-controls button:is(:hover,:focus-visible) { background: var(--lime); color: var(--dark); }
+@media (hover: hover) {
+  html[data-motion="on"] .campaign-image { transition: box-shadow .4s, transform .4s var(--ease); }
+  html[data-motion="on"] .campaign-print:hover .campaign-image { transform: translateY(-8px); box-shadow: 0 14px 24px #1d271523; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .main-nav { gap: 16px; }
+  .main-nav a span { display: none; }
+  .campaign-label > span:first-child { flex-direction: column; align-items: start; gap: 4px; }
+}
+@media (max-width: 760px) {
+  .main-nav.is-open { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .main-nav.is-open a { justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .scene-grid { grid-template-columns: 1fr; gap: 0; margin-top: 30px; padding: 0; overflow: visible; }
+  .scene-grid .episode { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 18px; padding: 14px 0; border-top: 1px solid #44503d; }
+  .scene-grid .episode-image { aspect-ratio: 1; }
+  .scene-grid .episode-caption { margin: 0; }
+  .scene-grid .episode-caption b { font-size: 18px; margin: 6px 0; }
+  .scene-grid .episode-play { left: 50%; bottom: 50%; transform: translate(-50%,50%); width: 36px; height: 36px; }
+  .scene-grid .episode-runtime { bottom: 5px; right: 6px; font-size: 11px; }
+  .scene-grid .episode-caption svg { width: 19px; }
+  .campaign-section { padding: 60px 0; }
+  .campaign-grid { grid-template-columns: 1fr; gap: 32px; max-width: 460px; margin: auto; }
+  .campaign-label { margin-top: 12px; }
+  .campaign-label b { font-size: 20px; }
+  .campaign-expand { display: none; }
+  .campaign-label::after { content: "↗"; font-size: 22px; }
+  .campaign-label .ink-samples { margin-left: auto; }
+  .campaign-view { display: block; }
+  .campaign-dialog { width: 100vw; }
+  .campaign-view img { height: min(60dvh, 150vw); }
+  .campaign-copy { padding: 18px 20px 26px; display: flex; flex-direction: column; align-items: start; }
+  .campaign-copy p { font-size: 15px; margin: 0 0 10px; }
+  .campaign-controls { order: -1; margin: 0 0 16px; width: 100%; justify-content: space-between; }
+  .viewer-close { width: 42px; height: 42px; }
+}
+@media (max-width: 360px) {
+  .campaign-label .ink-samples { display: none; }
+}

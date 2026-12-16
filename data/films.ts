@@ -3,7 +3,8 @@ export const filmSeries = {
   world: "海妖囚岛",
   format: "AI 短剧 / 竖屏影像",
   link: "https://yanghao158640.github.io/#films",
-  description: "一次营救，一次遗忘。把关于记忆与牵挂的想象，变成可以被看见的故事。",
+  description: "每救女儿一次，就会失去一段记忆。如果连她的模样都忘了，还能找到她吗？",
+  episodeCount: 5,
   completed: "2026.10",
   role: "独立创作",
   tools: ["LibTV", "可灵", "GPT"],
@@ -25,15 +26,12 @@ export const makingOf = [
   },
 ];
 
-export const episodes = [
-  { number: 1, duration: "01:08", seconds: 67.96 },
-  { number: 2, duration: "01:01", seconds: 61.46 },
-  { number: 3, duration: "01:01", seconds: 60.60 },
-  { number: 4, duration: "01:01", seconds: 60.56 },
-  { number: 5, duration: "01:00", seconds: 60.02 },
-].map((episode) => ({
-  ...episode,
-  id: String(episode.number).padStart(2, "0"),
-  src: `/films/episode-${String(episode.number).padStart(2, "0")}.mp4`,
-  poster: `/films/poster-${String(episode.number).padStart(2, "0")}.jpg`,
+export const clips = [
+  { id: "01", title: "黎明的地图", duration: "00:12", alt: "晨光中的海岛与高塔" },
+  { id: "02", title: "铁门前的钟声", duration: "00:14", alt: "银发男子在铁门前回望" },
+  { id: "03", title: "门下的密信", duration: "00:14", alt: "母亲低头抱着女儿" },
+].map(clip => ({
+  ...clip,
+  src: `/films/scene-${clip.id}.mp4`,
+  poster: `/films/scene-${clip.id}.jpg`,
 }));
