@@ -48,7 +48,7 @@ export function CampaignViewer({ index, onSelect }: Props & { index: number }) {
   return <div className="campaign-view">
     <img src={item.file} alt={item.alt} />
     <div className="campaign-copy" aria-live="polite">
-      <span className="eyebrow lime-text">{item.category} / AI 生成</span>
+      <span className="eyebrow lime-text">{item.category}</span>
       <h2 id="viewer-title">{item.name}</h2>
       <p>{item.concept}</p>
       <a className="text-link" href={item.file} target="_blank" rel="noopener noreferrer">查看高清图 <ArrowUpRight size={18} /></a>
