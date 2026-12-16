@@ -15,6 +15,9 @@ for(const name of ['out/index.html','out/resume.html']){
 }
 assert.ok(existsSync('out/.nojekyll'));assert.ok(existsSync('out/resume/yangyuhao-resume.pdf'));
 const home=readFileSync('out/index.html','utf8');
+assert.ok(home.indexOf('id="intro-title"')>0 && home.indexOf('id="intro-title"')<home.indexOf('class="work-cover"'));
+assert.equal((home.match(/<h1[ >]/g)||[]).length,1);
+assert.equal((home.match(/id="home"/g)||[]).length,1);
 assert.ok(home.includes('/films/island-cover.webp') && home.includes('/og-island.jpg'));
 assert.equal((home.match(/class="cover-pages"/g)||[]).length,1);
 for(const id of ['films','posters','projects','making']){

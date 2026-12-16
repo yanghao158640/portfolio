@@ -92,17 +92,24 @@ export default function CreativePortfolio() {
       <button className="menu-toggle" aria-label={menuOpen ? "关闭导航" : "打开导航"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
     </header>
     <main id="main">
+      <section id="home" className="intro" aria-labelledby="intro-title">
+        <div className="section-shell intro-layout">
+          <div className="intro-name">
+            <h1 id="intro-title">你好，我是<span>{profile.name}</span>。</h1>
+            <p>{profile.school} · {profile.major}专业本科生</p>
+          </div>
+          <p className="intro-copy">我用 AI 拍短剧、设计海报，也喜欢写代码。我把课本里的污水处理流程做成了模拟器，调一调参数，就能看到水质和能耗怎么变。</p>
+          <div className="intro-actions">
+            <a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download>下载简历 <Download size={15} /></a>
+            <button className="motion-toggle" onClick={toggleMotion} aria-pressed={motionOff} disabled={!!osReduced}>{reduced ? <Play size={14} /> : <Pause size={14} />}{osReduced ? "减少动效" : motionOff ? "开启动效" : "暂停动效"}</button>
+          </div>
+        </div>
+      </section>
       <WorkCover onOpen={index => {
         if (index === 0) setPanel({ kind: "film", index: 0 });
         else if (index === 1) setPanel({ kind: "campaign", index: 0 });
         else setPanel({ kind: "project", project: projects[0] });
       }} />
-      <div className="author-line"><div className="section-shell">
-        <p><strong>杨豫豪</strong><span>河南城建学院 · 环境工程</span><span>影像创作 / 视觉设计 / 交互开发</span></p>
-        <div><a href="https://raw.githubusercontent.com/yanghao158640/yanghao158640.github.io/main/resume/yangyuhao-resume-2026-film.pdf" download>下载简历 <Download size={15} /></a>
-          <button className="motion-toggle" onClick={toggleMotion} aria-pressed={motionOff} disabled={!!osReduced}>{reduced ? <Play size={14} /> : <Pause size={14} />}{osReduced ? "减少动效" : motionOff ? "开启动效" : "暂停动效"}</button>
-        </div>
-      </div></div>
       <section className="cinema" id="films" aria-labelledby="films-title"><div className="cinema-ambient" /><div className="section-shell cinema-content">
         <SectionLabel number="01">SHORT FILM / 短剧片段</SectionLabel>
         <motion.div className="cinema-heading" {...reveal}><div><p className="lime-text">海妖囚岛 · AI 短剧系列</p><h2 id="films-title">每次救女儿，<br /><span>我都会失去记忆。</span></h2></div><div className="cinema-intro"><p>{filmSeries.description}</p><div className="film-meta"><span>精选 {clips.length} 段</span><span>共 40 秒</span><span>竖屏短剧</span></div><button className="button button-lime" onClick={() => setPanel({ kind: "film", index: 0 })}><Play size={15} fill="currentColor" /> 播放首个片段 <ArrowUpRight size={18} /></button></div></motion.div>

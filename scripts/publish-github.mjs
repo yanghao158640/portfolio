@@ -55,7 +55,7 @@ if(action==='publish' && changes.length) {
     console.log('Uploaded',file.path);
   }
   const nextTree=api('git/trees',{base_tree:base,tree:entries});
-  const commit=api('git/commits',{message:'Introduce a cinematic portfolio with an interactive three-work cover and new typography',tree:nextTree.sha,parents:[head]});
+  const commit=api('git/commits',{message:'Lead with a personal introduction and resume before the featured work',tree:nextTree.sha,parents:[head]});
   if(api('git/ref/heads/main').object.sha!==head)throw Error('Remote advanced; refusing to overwrite');
   api('git/refs/heads/main',{sha:commit.sha,force:false},'PATCH');
   const result={repo,commit:commit.sha,url:`https://github.com/${repo}/commit/${commit.sha}`};

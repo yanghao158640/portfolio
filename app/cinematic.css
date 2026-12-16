@@ -28,7 +28,7 @@ html:root {
 /* Opening spread */
 .portfolio .work-cover {
   position:relative; isolation:isolate; overflow:hidden; background:#09131d; color:#fff8eb;
-  height:clamp(580px,calc(100svh - 158px),min(59vw,1000px));
+  height:clamp(535px,calc(100svh - 252px),min(59vw,1000px));
 }
 .portfolio .cover-art { position:absolute; inset:0; z-index:-1; overflow:hidden; }
 .portfolio .cover-art::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#030a12eb,transparent 30%),linear-gradient(90deg,#030a1059,transparent 55%); }
@@ -45,7 +45,7 @@ html:root {
 .portfolio .cover-words [lang=en] { font:italic clamp(27px,2.65vw,52px)/1.22 var(--display); color:#f5ce98; }
 .portfolio .cover-words p:last-child { font-size:clamp(16px,1.25vw,21px); line-height:1.85; margin-top:26px; letter-spacing:.08em; color:#e6e7e9; }
 .portfolio .cover-actions { display:flex; align-items:center; gap:32px; margin-top:32px; }
-.portfolio .cover-actions > *, .portfolio .cover-stepper button, .portfolio .author-line a { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; font-size:14px; }
+.portfolio .cover-actions > *, .portfolio .cover-stepper button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; font-size:14px; }
 .portfolio .cover-actions button { color:#14191d; background:var(--lime); padding:0 26px; font-weight:600; transition:background .25s; }
 .portfolio .cover-actions button:hover { background:#fff3df; }
 .portfolio .cover-actions a:hover { color:var(--lime); }
@@ -76,13 +76,6 @@ html:root {
   html[data-motion=on] .cover-art { animation:pull-focus .85s var(--ease) both; }
   html[data-motion=on] .cover-words { animation:set-title .62s var(--ease) both; }
 }
-.portfolio .author-line { background:#111c25; border-block:1px solid #ffffff24; color:#dedfdf; }
-.portfolio .author-line .section-shell,.portfolio .author-line p,.portfolio .author-line .section-shell > div { display:flex; align-items:center; gap:26px; }
-.portfolio .author-line .section-shell { justify-content:space-between; min-height:80px; font-size:14px; }
-.portfolio .author-line strong { font:600 21px var(--serif); color:var(--paper); }
-.portfolio .author-line p span:last-child { padding-left:26px; border-left:1px solid #ffffff38; }
-.portfolio .author-line a { color:var(--lime); gap:8px; }
-.portfolio .author-line .motion-toggle { color:#bec7cf; font-size:13px; }
 
 /* Section typography and palettes */
 .portfolio .section-label { font: 12px Arial,sans-serif; letter-spacing:.15em; gap:18px; }
@@ -128,7 +121,6 @@ html:root {
 @media (max-width:1000px) {
   .portfolio .work-cover { height:clamp(540px,70svh,700px); }
   .portfolio .cover-words p:last-child { max-width:335px; }
-  .portfolio .author-line p span:last-child { display:none; }
   .portfolio .main-nav { gap:18px; }
   .portfolio .cover-words h2 { font-size:6.7vw; }
   .portfolio .print-fan { width:51vw; left:71%; }
@@ -143,7 +135,7 @@ html:root {
   .portfolio .main-nav a span { display:block; }
   .portfolio .main-nav a::after { display:none; }
   .portfolio .section-shell { width:calc(100% - 40px); }
-  .portfolio .work-cover { height:clamp(585px,calc(100svh - 68px),820px); }
+  .portfolio .work-cover { height:clamp(600px,calc(100svh - 240px),760px); }
   .portfolio .cover-landscape { object-position:87% 44%; height:72%; }
   .portfolio .artwork-0::after { background:linear-gradient(0deg,#09131d 28%,#09131dee 36%,#08131d65 57%,transparent 82%); }
   .portfolio .artwork-1::after,.portfolio .artwork-2::after { background:linear-gradient(0deg,#080e16f2,#080e16ae 30%,transparent 60%); }
@@ -162,10 +154,6 @@ html:root {
   .portfolio .cover-stepper { display:none; }
   .portfolio .print-fan { width:min(82vw,45svh); left:50%; top:26%; }
   .portfolio .lab-perspective { width:min(90vw,55svh); top:25%; right:4%; }
-  .portfolio .author-line .section-shell { padding:20px 0 10px; display:block; }
-  .portfolio .author-line p,.portfolio .author-line .section-shell > div { justify-content:space-between; gap:6px; }
-  .portfolio .author-line p { font-size:13px; }
-  .portfolio .author-line strong { font-size:18px; }
   .portfolio .section-label { gap:10px; font-size:11px; letter-spacing:.055em; }
   .portfolio .section-label > span { font-size:19px; }
   .portfolio .scene-grid .episode-caption b { font-size:18px; }
@@ -177,4 +165,32 @@ html:root {
   .portfolio .cover-pages button { font-size:12px; gap:4px; }
   .portfolio .cover-pages button span { font-size:14px; }
   .portfolio .cover-words p:last-child { font-size:14px; }
+}
+
+/* Personal introduction before the featured work. */
+.portfolio .intro { color:var(--paper); background:#111c25; border-bottom:1px solid #ffffff20; }
+.portfolio .intro-layout {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  min-height:176px; padding:28px 0; gap:clamp(32px,5vw,96px);
+}
+.portfolio .intro-name h1 { font:600 clamp(28px,3.1vw,52px)/1.35 var(--serif); letter-spacing:.015em; }
+.portfolio .intro-name h1 span { color:var(--lime); }
+.portfolio .intro-name p { color:#bac6ce; margin-top:9px; font-size:14px; letter-spacing:.05em; }
+.portfolio .intro-copy { font-size:clamp(16px,1.2vw,19px); color:#e0e6eb; line-height:1.95; max-width:38em; text-wrap:pretty; }
+.portfolio .intro-actions { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.portfolio .intro-actions a,.portfolio .intro-actions button { display:inline-flex; align-items:center; gap:10px; justify-content:center; min-height:44px; }
+.portfolio .intro-actions a { font-size:14px; color:var(--lime); border:1px solid #f5ce986b; padding:0 18px; }
+.portfolio .intro-actions a:hover { color:var(--ink); background:var(--lime); }
+.portfolio .intro-actions button { color:#bdc9d2; font-size:13px; }
+@media(max-width:1000px) {
+  .portfolio .intro-layout { grid-template-columns:1fr auto; gap:12px 24px; }
+  .portfolio .intro-copy { grid-column:1; max-width:100%; }
+  .portfolio .intro-actions { grid-column:2; grid-row:1/3; }
+}
+@media(max-width:760px) {
+  .portfolio .intro-layout { display:block; padding:28px 0 22px; }
+  .portfolio .intro-name h1 { font-size:clamp(26px,8vw,36px); }
+  .portfolio .intro-name p { font-size:13px; margin-top:6px; }
+  .portfolio .intro-copy { font-size:15px; line-height:1.85; margin:16px 0; }
+  .portfolio .intro-actions { flex-direction:row; justify-content:space-between; }
 }

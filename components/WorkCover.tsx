@@ -19,7 +19,7 @@ export default function WorkCover({ onOpen }: { onOpen: (index: number) => void 
   const feature = features[index];
   const step = (n: number) => setIndex(i => (i + n + features.length) % features.length);
 
-  return <section className="work-cover" id="home" aria-label="代表作品" aria-roledescription="轮播"
+  return <section className="work-cover" id="featured" aria-label="代表作品" aria-roledescription="轮播"
     onTouchStart={e => { start.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }}
     onTouchEnd={e => {
       if (!start.current) return;
@@ -28,7 +28,6 @@ export default function WorkCover({ onOpen }: { onOpen: (index: number) => void 
       if (Math.abs(dx) > Math.max(60, Math.abs(dy) * 2)) step(dx > 0 ? -1 : 1);
       start.current = null;
     }}>
-    <h1 className="sr-only">杨豫豪的作品集 · 影像、海报与交互设计</h1>
     <div aria-hidden="true" className={`cover-art artwork-${index}`} key={feature.href}>
       {index === 0 && <img className="cover-landscape" alt="" src="/films/island-cover.webp" width={1774} height={887} />}
       {index === 1 && <div className="print-fan">{campaigns.map(p => <img alt="" src={p.file} key={p.name} />)}</div>}
